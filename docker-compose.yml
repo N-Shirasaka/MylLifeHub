@@ -1,0 +1,63 @@
+services:
+  php:
+    build: . #dockerfileを使ってphp環境を作る
+    container_name: mylifehub-php
+    ports:
+      - "8080:8000"
+    volumes:
+      - .:/var/www/html
+    working_dir: /var/www/html
+    command: php -S 0.0.0.0:8000 -t public
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_NAME: mylifehub
+      DB_USER: mylifehub_user
+      DB_PASSWORD: ${DB_PASSWORD:?required}
+
+
+  db:
+    image: mariadb:11.4 #mariaDBを使用
+    container_name: mylifehub-db #コンテナ名
+    restart: always
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?required} #管理者パスワード
+      MARIADB_DATABASE: mylifehub #初期データベース名
+      MARIADB_USER: mylifehub_user #専用ユーザー
+      MARIADB_PASSWORD: ${DB_PASSWORD:?required} #専用ユーザーのパスワード
+    ports:
+      - "3307:3306" #pcとmariadbの通信ポート
+    volumes:
+      - db_data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: mylifehub-phpmyadmin
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+    depends_on:
+      - db
+
+  python:
+    image: python:3.12
+    container_name: mylifehub-python
+    volumes:
+      - .:/app
+    working_dir: /app
+    environment:
+      DB_HOST: db
+      DB_NAME: mylifehub
+      DB_USER: mylifehub_user
+      DB_PASSWORD: ${DB_PASSWORD:?required}
+    command: python -u python/server.py
+    depends_on:
+      - db
+
+volumes:
+  db_data:
+
+

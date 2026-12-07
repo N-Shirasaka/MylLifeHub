@@ -1,0 +1,85 @@
+/* Tailwindの設定 */
+
+@import "tailwindcss";
+
+@source "../../**/*.php";
+
+@plugin "daisyui" {
+    themes: false;
+}
+
+@plugin "daisyui/theme" {
+    name: "mylife";
+    default: true;
+    color-scheme: light;
+
+    --color-base-100: #E8DED0;
+    --color-base-200: #D1C4B3;
+    --color-base-300: #9F8A73;
+    --color-base-content: #332B25;
+
+    --color-primary: #596B58;
+    --color-primary-content: #FFFFFF;
+
+    --color-secondary: #A6B39B;
+    --color-secondary-content: #263126;
+
+    --color-accent: #B78368;
+    --color-accent-content: #FFFFFF;
+
+    --color-neutral: #55594F;
+    --color-neutral-content: #FFFFFF;
+
+    --color-info: #7895A5;
+    --color-info-content: #FFFFFF;
+
+    --color-success: #68866A;
+    --color-success-content: #FFFFFF;
+
+    --color-warning: #C49A58;
+    --color-warning-content: #FFFFFF;
+
+    --color-error: #B96B61;
+    --color-error-content: #FFFFFF;
+
+    --radius-box: 0.75rem;
+    --radius-field: 0.5rem;
+    --radius-selector: 0.5rem;
+}
+
+.sidebar-link {
+    color: #E8DED0;
+    transition: background-color 0.15s ease;
+}
+
+.sidebar-link:hover {
+    background-color: #A8795F;
+    color: #FFFFFF;
+}
+
+/* 未チェックのチェックボックス */
+.checkbox:not(:checked) {
+    border: 2px solid #8f745f;
+    background-color: #FFFFFF;
+}
+
+/* チェックボックスの操作感 */
+.checkbox {
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+/* マウスを乗せたとき */
+.checkbox:hover {
+    transform: scale(1.08);
+}
+
+/* クリックした瞬間 */
+.checkbox:active {
+    transform: scale(0.9);
+}
+
+/* チェックが入ったとき */
+.checkbox:checked {
+    box-shadow: 0 0 0 3px rgba(89, 107, 88, 0.2);
+}
